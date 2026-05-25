@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tea Station</title>
+
+<style>
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#f4f6f5;
+  color:#333;
+  overflow-x:hidden;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+@keyframes fadeZoom{
+  from{opacity:0; transform:scale(1.1);}
+  to{opacity:1; transform:scale(1);}
+}
+
+/* ===== HEADER ===== */
+header{
+  height:100vh;
+  background:url("https://images.unsplash.com/photo-1509042239860-f550ce710b93") center/cover no-repeat;
+  position:relative;
+  animation:fadeZoom 1.2s ease;
+}
+header::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.55);
+}
+
+/* ===== NAV ===== */
+nav{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  padding:25px 60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#fff;
+  z-index:10;
+}
+
+.logo{
+  letter-spacing:3px;
+  font-weight:bold;
+}
+
+.menu{
+  display:flex;
+  gap:30px;
+}
+
+.menu a{
+  color:white;
+  text-decoration:none;
+  letter-spacing:2px;
+  position:relative;
+}
+
+.menu a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background:#9fc24d;
+  transition:.3s;
+}
+.menu a:hover::after{
+  width:100%;
+}
+
+.hamburger{
+  display:none;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+}
+
+.hero span{
+  color:#9fc24d;
+  letter-spacing:4px;
+  animation:fadeUp 1s ease;
+}
+
+.hero h1{
+  font-size:48px;
+  letter-spacing:6px;
+  margin:15px 0;
+  animation:fadeUp 1.2s ease;
+}
+
+.hero button{
+  padding:12px 34px;
+  background:#7a8f3a;
+  border:none;
+  color:white;
+  letter-spacing:4px;
+  cursor:pointer;
+  animation:fadeUp 1.4s ease;
+}
+.hero button:hover{
+  background:#5f732c;
+}
+
+/* ===== FEATURES ===== */
+.features{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+}
+.feature{
+  padding:60px 30px;
+  text-align:center;
+  background:white;
+  border:1px solid #ddd;
+  transition:.3s;
+}
+.feature h3{
+  color:#7a8f3a;
+  margin-bottom:10px;
+}
+.feature:hover{
+  background:#7a8f3a;
+}
+.feature:hover h3,
+.feature:hover p{
+  color:white;
+}
+
+/* ===== ABOUT ===== */
+.about{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  padding:80px;
+  align-items:center;
+}
+.about img{
+  width:100%;
+  border-radius:20px;
+}
+.about span{
+  color:#7a8f3a;
+}
+.about h2{
+  font-size:36px;
+  margin:10px 0;
+}
+.about button{
+  margin-top:20px;
+  padding:10px 28px;
+  border:2px solid #7a8f3a;
+  background:none;
+  cursor:pointer;
+}
+.about button:hover{
+  background:#7a8f3a;
+  color:white;
+}
+
+/* ===== PRODUCTS ===== */
+.products{
+  background:#404846;
+  color:white;
+  padding:80px;
+}
+.product-grid{
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+}
+.product{
+  background:#2f3533;
+  padding:20px;
+  border-radius:15px;
+  transition:.3s;
+}
+.product img{
+  width:100%;
+  border-radius:12px;
+}
+.product:hover{
+  transform:translateY(-10px);
+}
+
+/* ===== SERVICES ===== */
+.services{
+  padding:80px;
+  background:#e9eceb;
+}
+.services h2{
+  text-align:center;
+  font-size:36px;
+}
+.service-grid{
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+}
+.service{
+  background:white;
+  border-radius:20px;
+  overflow:hidden;
+  transition:.3s;
+}
+.service img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+.service div{
+  background:#7a8f3a;
+  color:white;
+  padding:25px;
+  text-align:center;
+}
+.service:hover{
+  transform:translateY(-10px);
+}
+
+/* ===== CONTACT ===== */
+.contact{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  padding:80px;
+}
+.contact-form{
+  background:white;
+  padding:40px;
+  border-radius:15px;
+}
+.contact-form input,
+.contact-form textarea{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border:none;
+  background:#eef1ef;
+}
+.contact-form button{
+  width:100%;
+  padding:12px;
+  background:#7a8f3a;
+  color:white;
+  border:none;
+}
+.contact-form button:hover{
+  background:#5f732c;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#2f3533;
+  color:white;
+  text-align:center;
+  padding:30px;
+}
+footer i{
+  margin:0 10px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .features,
+  .product-grid,
+  .service-grid{
+    grid-template-columns:1fr;
+  }
+  .about,
+  .contact{
+    grid-template-columns:1fr;
+    padding:40px;
+  }
+  .menu{
+    position:absolute;
+    top:80px;
+    right:0;
+    background:#2f3533;
+    flex-direction:column;
+    width:200px;
+    padding:20px;
+    display:none;
+  }
+  .menu.active{
+    display:flex;
+  }
+  .hamburger{
+    display:block;
+  }
+  nav{
+    padding:20px 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <div class="logo">TEA STATION</div>
+    <div class="menu" id="menu">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Products</a>
+      <a href="#">Services</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+  </nav>
+
+  <div class="hero">
+    <span>Over one hundred flavors of tea</span>
+    <h1>SPECIALLY CRAFTED TEA</h1>
+    <button>EXPLORE</button>
+  </div>
+</header>
+
+<section class="features">
+  <div class="feature"><h3>Made With Love</h3><p>Our tea is made with love.</p></div>
+  <div class="feature"><h3>Relaxation</h3><p>Relax every sip.</p></div>
+  <div class="feature"><h3>Energy</h3><p>Boost your energy.</p></div>
+  <div class="feature"><h3>Family Recipe</h3><p>Passed generations.</p></div>
+</section>
+
+<section class="about">
+  <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348">
+  <div>
+    <span>About Our</span>
+    <h2>Tea Station</h2>
+    <p>From small teapots to tea lovers worldwide.</p>
+    <button>LEARN MORE</button>
+  </div>
+</section>
+
+<section class="products">
+  <h2>Our Products</h2>
+  <div class="product-grid">
+    <div class="product"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93"><p>Black Long Tea – $5.99</p></div>
+    <div class="product"><img src="https://images.unsplash.com/photo-1524594150408-2c0b7a69a7d6"><p>Green Tea Jasmine – $4.99</p></div>
+    <div class="product"><img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6"><p>Herbal Tea – $3.99</p></div>
+  </div>
+</section>
+
+<section class="services">
+  <h2>Our Services</h2>
+  <div class="service-grid">
+    <div class="service"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93"><div>Custom Recipe</div></div>
+    <div class="service"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d"><div>Home Delivery</div></div>
+    <div class="service"><img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4"><div>Tea Ceremony</div></div>
+  </div>
+</section>
+
+<section class="contact">
+  <div>
+    <h4>Address</h4>
+    <p>523 N FAIRFAX AVE<br>LOS ANGELES, CA</p>
+    <h4>Email</h4>
+    <p>email@email.com</p>
+    <h4>Telephone</h4>
+    <p>+123 456 789</p>
+  </div>
+
+  <div class="contact-form">
+    <h3>Contact Us</h3>
+    <input placeholder="NAME">
+    <input placeholder="EMAIL">
+    <textarea placeholder="MESSAGE"></textarea>
+    <button>SUBMIT</button>
+  </div>
+</section>
+
+<footer>
+  © 2026 Tea Station <br><br>
+  <i>FB</i> <i>TW</i> <i>IG</i>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
